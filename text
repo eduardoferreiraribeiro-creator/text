@@ -1,0 +1,72 @@
+import io
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# 1. Carregamento dos dados da pesquisa
+csv_dados = """Participante,Idade,Quantidade_Livros,Genero_Favorito,Formato_Preferido
+1,16,5,Fantasia,Físico
+2,17,12,Ficção Científica,Digital
+3,15,3,Romance,Físico
+4,18,8,Fantasia,Físico
+5,16,15,Suspense,Digital
+6,17,4,Romance,Físico
+7,16,10,Fantasia,Digital
+8,19,2,Biografia,Físico
+9,15,7,Ficção Científica,Digital
+10,17,9,Fantasia,Físico
+11,16,6,Suspense,Físico
+12,18,14,Romance,Digital
+"""
+
+dados = pd.read_csv(io.StringIO(csv_dados))
+
+# 2. Exploração inicial
+print("--- PRIMEIRAS 5 LINHAS ---")
+print(dados.head())
+print("\nTamanho da tabela (linhas, colunas):", dados.shape)
+print("Colunas:", list(dados.columns))
+
+# 3. Cálculos estatísticos
+media_livros = dados["Quantidade_Livros"].mean()
+max_livros = dados["Quantidade_Livros"].max()
+min_livros = dados["Quantidade_Livros"].min()
+
+print("\n--- ESTATÍSTICAS DE LEITURA ---")
+print(f"Média de livros lidos por ano: {media_livros:.1f}")
+print(f"Maior quantidade lida: {max_livros} livros")
+print(f"Menor quantidade lida: {min_livros} livros")
+
+# 4. Contagens por categoria
+print("\n--- GÊNEROS FAVORITOS ---")
+contagem_generos = dados["Genero_Favorito"].value_counts()
+print(contagem_generos)
+
+print("\n--- FORMATO PREFERIDO ---")
+contagem_formato = dados["Formato_Preferido"].value_counts()
+print(contagem_formato)
+
+# 5. Geração dos gráficos lado a lado
+fig, eixos = plt.subplots(1, 2, figsize=(12, 4))
+
+# Gráfico 1: Barras (Gêneros)
+contagem_generos.plot(
+    kind="bar",
+    ax=eixos[0],
+    title="Gêneros Literários Mais Escolhidos",
+    xlabel="Gênero",
+    ylabel="Quantidade de Pessoas",
+    color="royalblue",
+    rot=25,
+)
+
+# Gráfico 2: Pizza (Formato)
+contagem_formato.plot(
+    kind="pie",
+    ax=eixos[1],
+    title="Preferência: Livro Físico vs. Digital",
+    autopct="%1.1f%%",
+    ylabel="",
+)
+
+plt.tight_layout()
+plt.show()
